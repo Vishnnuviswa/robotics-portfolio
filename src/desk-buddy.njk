@@ -11,8 +11,8 @@ image: /img/rocky-breadboard-early.jpg
 <p>I started calling it Desk Buddy. On 15 Nov 2026 I renamed it Rocky. I had an AI helper called Vivy to walk me through the steps and the Arduino sketches. The soldering, wiring and testing was me at my desk.</p>
 
 <h2>Where it started: an organ kit</h2>
-<p>I had never soldered before. My first real project was the Electronic Organ practice kit that came in a beginner soldering kit. The kit was delivered on 20 Oct 2026 and I finished it on 30 Oct.</p>
-<p>It did not go smoothly. At first the chip got hot, and the reason was simple: I had put it in the wrong way round. After I fixed that and re-soldered the socket joints, the organ played. One key, the top &ldquo;Do&rdquo;, never worked, and I left it as is.</p>
+<p>I had never soldered before. My first real project was the Electronic Organ practice kit that came in a beginner soldering kit. I finished it on 30 Oct.</p>
+<p>It did not go smoothly at first. The chip got hot, and I re-soldered some of the socket joints. After that the organ played. One key, the last button next to the chip, never worked, and I left it as is.</p>
 {% figure "organ-kit-board.jpg", "Close-up of the organ kit circuit board with a red key, a blue screw terminal, a chip in its socket and a capacitor", "The organ kit board after soldering." %}
 {% figure "organ-kit-red-keys.jpg", "Hand holding the organ kit board, showing four red keys and a chip", "The red keys on the organ kit." %}
 <p>That practice gave me my first real joints. And the little 8 &ohm; speaker from the organ is now Rocky&rsquo;s voice.</p>
@@ -20,7 +20,7 @@ image: /img/rocky-breadboard-early.jpg
 <h2>Building Rocky</h2>
 <p>I began on a breadboard in October with an ESP32 and a small OLED screen, and got the first blinking face working there.</p>
 {% figureWide "rocky-breadboard-early.jpg", "A breadboard crowded with jumper wires, a small OLED screen and an ESP32 board on a dark desk", "The early breadboard version with the OLED." %}
-<p>On 2 Nov I moved to a perfboard. I soldered two rows of female sockets so the ESP32 can be plugged in and taken out, and ran a serial test to check the sockets worked. After that I added the touch wire, switch, head servo and the OLED. By 11 Nov the OLED was soldered and working on the perfboard.</p>
+<p>I then moved to a perfboard. I soldered female header sockets so the ESP32 and the OLED can be plugged in and taken out, and ran a serial test to check the sockets worked. After that I added the touch wire, switch, head servo and the OLED. By 11 Nov the OLED was in its sockets and working on the perfboard.</p>
 {% figure "rocky-perfboard-rows.jpg", "Underside of a green perfboard with two long vertical rows of solder joints", "Soldered socket rows on the perfboard, seen from below." %}
 {% figure "rocky-perfboard-soldering.jpg", "Hand holding a green perfboard with a resistor and wires being soldered at the edge", "Soldering a resistor on the perfboard." %}
 {% figure "rocky-speaker-and-wires.jpg", "A small round speaker and coloured wires on a blue mat, with a soldering iron tip and solder reel nearby", "The organ speaker on the bench, wired up for testing." %}
@@ -32,6 +32,7 @@ image: /img/rocky-breadboard-early.jpg
   <li>Touch wake-up. Rocky falls asleep after 30 seconds and wakes when touched.</li>
   <li>A small servo turns the head.</li>
   <li>Push-to-talk: press the slide switch, speak, and Rocky answers out loud. It needs Wi-Fi to talk. Without Wi-Fi the eyes and touch still work.</li>
+  <li>He talks like Rocky from <cite>Project Hail Mary</cite>, using the OpenAI voice called ash.</li>
 </ul>
 
 <h2>Parts I used</h2>
@@ -39,7 +40,7 @@ image: /img/rocky-breadboard-early.jpg
   <thead><tr><th>Part</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td>ESP32 dev board (38-pin WROOM) in female sockets</td><td>The brain, on a 7&times;9&nbsp;cm perfboard</td></tr>
-    <tr><td>0.96&Prime; SSD1306 OLED</td><td>The eyes and mouth</td></tr>
+    <tr><td>0.96&Prime; SSD1306 OLED, in female header sockets</td><td>The eyes and mouth</td></tr>
     <tr><td>SG90 micro servo</td><td>Turns the head</td></tr>
     <tr><td>Bare wire on a touch pin</td><td>Touch sensor (the ESP32 has this built in)</td></tr>
     <tr><td>Slide switch</td><td>Push-to-talk</td></tr>
@@ -61,7 +62,7 @@ image: /img/rocky-breadboard-early.jpg
 <ul class="checklist">
   <li>Design and print a case.</li>
   <li>Make it cordless with a battery.</li>
-  <li>A louder speaker. The organ speaker works but is quiet.</li>
+  <li>A better speaker. The one I have now is too big and too quiet.</li>
 </ul>
 
 <p class="note">I keep my Wi-Fi and account details out of every photo and post on this site.</p>

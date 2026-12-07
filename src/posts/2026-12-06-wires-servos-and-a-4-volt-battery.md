@@ -1,7 +1,7 @@
 ---
 title: "Eight wires, eight servos, and a battery that reads 4 volts"
 date: 2026-12-06
-description: "All eight signal wires soldered, all eight servos plugged in, and a battery pack that is not charged enough yet."
+description: "All eight signal wires soldered, all eight servos plugged in, and a battery pack that only reads about 4 volts."
 draft: false
 ---
 A long day.
@@ -24,7 +24,7 @@ A long day.
 {% figure "sesame-buck-battery-on-mat.jpg", "A blue battery pack, a switch and a small blue buck converter board on a blue mat, joined by wires", "The battery, switch and buck converter on my bench." %}
 {% figure "sesame-multimeter-zero.jpg", "A yellow multimeter showing 00.0, held in a hand with a red lead plugged in", "Zero volts on my multimeter." %}
 
-Then I measured the battery at the buck input: **4.02 V**. A full 2S pack should read about 7.4 to 8.4 V. I had charged it until the charger light went off, so either it is not really full, or its protection board has cut off. I still need to find out which.
+Then I measured the battery at the buck input: **4.02 V**. That is close to what you would expect from a 3.7 V single-cell pack, so the two 14500 cells may be wired side by side (in parallel) rather than in series. I have not measured at the pack's own plug yet, so this is unconfirmed.
 
 **Next:**
 - Beep-test the joints, with no power connected.

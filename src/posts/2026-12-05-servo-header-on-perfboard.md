@@ -11,7 +11,7 @@ I cut my header strips into eight 3-pin pieces and pushed one into each column. 
 {% figure "sesame-header-pins-in.jpg", "A hand holding a small orange perfboard with a block of black header pins pushed in", "Header pins in place on the perfboard." %}
 {% figure "sesame-header-solder-underside.jpg", "Underside of a small perfboard with rows of fresh solder joints, lying on a dark table with a bit of tape", "Soldering the pins from below." %}
 
-**What went wrong:** my helper looked at my photos and spotted a solder blob near columns 7 and 8 that may join 5 V to ground. I have not beep-tested it yet. I will clean it up before I connect any power.
+**What went wrong:** my helper looked at my photos and spotted a possible solder blob near columns 7 and 8 that may join 5 V to ground. I have not beep-tested it yet, so this is still open. I will clean it up before I connect any power.
 
 {% figure "sesame-header-power-rails.jpg", "Underside of the perfboard with a red wire and a yellow wire running along two rows of solder", "The 5 V and ground rails along the bottom." %}
 

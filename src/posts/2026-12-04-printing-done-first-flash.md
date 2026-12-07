@@ -12,7 +12,7 @@ Today was a good day for Sesame.
 
 **First test upload.** In the evening I uploaded the motor-tester sketch from the Sesame repo to the S3 board. It went through fine. I skipped the one-servo-at-a-time test for now.
 
-I also spent time on power. The plan is a small 2S 14500 battery pack, then an XL4015 buck converter to bring it down to about 5 V for the servos.
+I also spent time on power. The plan is a 14500 battery pack, labeled 1000 mAh (the real capacity may be lower), then an XL4015 buck converter to bring it down to about 5 V for the servos.
 
 {% figure "sesame-perfboard-blank.jpg", "A hand holding a blank perfboard, a flat board with a grid of holes", "A blank perfboard. This will become the servo header." %}
 
