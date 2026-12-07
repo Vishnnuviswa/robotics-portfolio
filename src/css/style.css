@@ -31,7 +31,8 @@ p,ul,ol{margin:.8em 0}
 .meta,.crumb,.note{color:var(--muted);font-size:.95rem}
 .badge{display:inline-block;font-size:.85rem;font-weight:600;padding:.15rem .65rem;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
 figure{margin:1.6rem 0}
-figure img{display:block;width:100%;max-width:26rem;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--line)}
+figure img,figure video{display:block;width:100%;max-width:26rem;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:#000}
+figure video{max-width:22rem;aspect-ratio:406/720}
 figure.wide img{max-width:100%}
 figcaption{margin-top:.5rem;font-size:.92rem;color:var(--muted);max-width:32rem}
 .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1.5rem 0}

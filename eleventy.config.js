@@ -11,7 +11,7 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/img": "img", "src/favicon.svg": "favicon.svg" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/img": "img", "src/media": "media", "src/favicon.svg": "favicon.svg" });
 
   // Published posts only: anything with `draft: true` is dropped here and gets no page (see src/posts/posts.11tydata.js).
   eleventyConfig.addCollection("posts", (api) =>

@@ -10,6 +10,15 @@ image: /img/rocky-breadboard-early.jpg
 
 <p>I started calling it Desk Buddy. On 15 Nov 2026 I renamed it Rocky. I had an AI helper called Vivy to walk me through the steps and the Arduino sketches. The soldering, wiring and testing was me at my desk.</p>
 
+
+<figure class="wide">
+  <video controls preload="metadata" playsinline width="406" height="720" poster="{{ '/media/desk-buddy-poster.jpg' | url }}">
+    <source src="{{ '/media/desk-buddy-final.mp4' | url }}" type="video/mp4">
+    Sorry, your browser can&rsquo;t play this video.
+  </video>
+  <figcaption>Push-to-talk: Hi Rocky, then turn left and turn right</figcaption>
+</figure>
+
 <h2>Where it started: an organ kit</h2>
 <p>I had never soldered before. My first real project was the Electronic Organ practice kit that came in a beginner soldering kit. I finished it on 30 Oct.</p>
 <p>It did not go smoothly at first. The chip got hot, and I re-soldered some of the socket joints. After that the organ played. One key, the last button next to the chip, never worked, and I left it as is.</p>
@@ -31,7 +40,7 @@ image: /img/rocky-breadboard-early.jpg
   <li>The eyes are animated white rectangles on the OLED. They move while he talks. While he listens, a microphone icon replaces the eyes.</li>
   <li>Push-to-talk: I press and hold a tactile button, talk, and Rocky answers out loud. It needs Wi-Fi to talk. Without Wi-Fi the eyes still work.</li>
   <li>He sits on a small servo and turns left or right when I say &ldquo;Turn left&rdquo; or &ldquo;Turn right.&rdquo;</li>
-  <li>He talks like Rocky from <cite>Project Hail Mary</cite>, using the OpenAI voice called ash.</li>
+  <li>He talks like Rocky from <cite>Project Hail Mary</cite>, using the OpenAI voice called verse. I tried ash first, but it was too quiet.</li>
   <li>A touch wire can also wake him after he falls asleep (he sleeps after 30 seconds idle).</li>
 </ul>
 <p>One exchange from a demo: I said &ldquo;Hi Rocky.&rdquo; He answered, &ldquo;Hi friend. Happy to see you. Question?&rdquo;</p>
