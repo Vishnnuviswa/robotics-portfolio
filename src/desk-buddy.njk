@@ -1,12 +1,12 @@
 ---
 layout: page.njk
 title: "Rocky (Desk Buddy)"
-description: "Rocky is a small talking desk robot I built on a soldered ESP32 board: animated OLED eyes, touch, a head servo and push-to-talk conversation. It started as a beginner's organ-kit soldering practice."
+description: "Rocky is a small talking desk robot I built on a soldered ESP32 board: animated OLED eyes, push-to-talk conversation, and a servo he sits on that turns left or right when asked. It started as a beginner's organ-kit soldering practice."
 image: /img/rocky-breadboard-early.jpg
 ---
 <h1>Rocky (Desk Buddy)</h1>
 <p><span class="badge">In progress &middot; core demo works</span></p>
-<p class="lede">A small desk robot with animated eyes that wakes up when I touch it and talks back when I press a switch. The electronics and the talking work. The case and the battery are not built yet.</p>
+<p class="lede">A small desk robot with animated eyes. I press and hold a button, talk, and Rocky answers out loud. Say &ldquo;Turn left&rdquo; or &ldquo;Turn right&rdquo; and he turns on the servo he sits on. The electronics and the talking work. The case and the battery are not built yet.</p>
 
 <p>I started calling it Desk Buddy. On 15 Nov 2026 I renamed it Rocky. I had an AI helper called Vivy to walk me through the steps and the Arduino sketches. The soldering, wiring and testing was me at my desk.</p>
 
@@ -20,30 +20,31 @@ image: /img/rocky-breadboard-early.jpg
 <h2>Building Rocky</h2>
 <p>I began on a breadboard in October with an ESP32 and a small OLED screen, and got the first blinking face working there.</p>
 {% figureWide "rocky-breadboard-early.jpg", "A breadboard crowded with jumper wires, a small OLED screen and an ESP32 board on a dark desk", "The early breadboard version with the OLED." %}
-<p>I then moved to a perfboard. I soldered female header sockets so the ESP32 and the OLED can be plugged in and taken out, and ran a serial test to check the sockets worked. After that I added the touch wire, switch, head servo and the OLED. By 11 Nov the OLED was in its sockets and working on the perfboard.</p>
+<p>I then moved to a perfboard. I soldered female header sockets so the ESP32 and the OLED can be plugged in and taken out, and ran a serial test to check the sockets worked. After that I added the touch wire, a button, the servo Rocky sits on, and the OLED. By 11 Nov the OLED was in its sockets and working on the perfboard.</p>
 {% figure "rocky-perfboard-rows.jpg", "Underside of a green perfboard with two long vertical rows of solder joints", "Soldered socket rows on the perfboard, seen from below." %}
 {% figure "rocky-perfboard-soldering.jpg", "Hand holding a green perfboard with a resistor and wires being soldered at the edge", "Soldering a resistor on the perfboard." %}
 {% figure "rocky-speaker-and-wires.jpg", "A small round speaker and coloured wires on a blue mat, with a soldering iron tip and solder reel nearby", "The organ speaker on the bench, wired up for testing." %}
-<p>The talking part came together over the night of 14 to 15 Nov, when I added a microphone and an amplifier. On 15 Nov the full loop worked for the first time. Press the switch, Rocky listens for 4 seconds, sends the audio to an AI service over Wi-Fi to turn it into text and make a reply, then speaks the reply back through the organ speaker.</p>
+<p>The talking part came together over the night of 14 to 15 Nov, when I added a microphone and an amplifier. On 15 Nov the full loop worked for the first time. I press and hold the button, Rocky listens, sends the audio to an AI service over Wi-Fi to turn it into text and make a reply, then speaks the reply back through the organ speaker.</p>
 
 <h2>What works today</h2>
 <ul>
-  <li>Animated anime-style eyes on the OLED: blinking, looking around, happy, surprised.</li>
-  <li>Touch wake-up. Rocky falls asleep after 30 seconds and wakes when touched.</li>
-  <li>A small servo turns the head.</li>
-  <li>Push-to-talk: press the slide switch, speak, and Rocky answers out loud. It needs Wi-Fi to talk. Without Wi-Fi the eyes and touch still work.</li>
+  <li>The eyes are animated white rectangles on the OLED. They move while he talks. While he listens, a microphone icon replaces the eyes.</li>
+  <li>Push-to-talk: I press and hold a tactile button, talk, and Rocky answers out loud. It needs Wi-Fi to talk. Without Wi-Fi the eyes still work.</li>
+  <li>He sits on a small servo and turns left or right when I say &ldquo;Turn left&rdquo; or &ldquo;Turn right.&rdquo;</li>
   <li>He talks like Rocky from <cite>Project Hail Mary</cite>, using the OpenAI voice called ash.</li>
+  <li>A touch wire can also wake him after he falls asleep (he sleeps after 30 seconds idle).</li>
 </ul>
+<p>One exchange from a demo: I said &ldquo;Hi Rocky.&rdquo; He answered, &ldquo;Hi friend. Happy to see you. Question?&rdquo;</p>
 
 <h2>Parts I used</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Part</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td>ESP32 dev board (38-pin WROOM) in female sockets</td><td>The brain, on a 7&times;9&nbsp;cm perfboard</td></tr>
-    <tr><td>0.96&Prime; SSD1306 OLED, in female header sockets</td><td>The eyes and mouth</td></tr>
-    <tr><td>SG90 micro servo</td><td>Turns the head</td></tr>
-    <tr><td>Bare wire on a touch pin</td><td>Touch sensor (the ESP32 has this built in)</td></tr>
-    <tr><td>Slide switch</td><td>Push-to-talk</td></tr>
+    <tr><td>0.96&Prime; SSD1306 OLED, in female header sockets</td><td>The eyes, and a microphone icon while he listens</td></tr>
+    <tr><td>SG90 micro servo</td><td>Rocky sits on it and turns left or right</td></tr>
+    <tr><td>Bare wire on a touch pin</td><td>Touch wake-up (the ESP32 has this built in)</td></tr>
+    <tr><td>Tactile button</td><td>Push-to-talk (press and hold)</td></tr>
     <tr><td>INMP441 microphone</td><td>Hearing</td></tr>
     <tr><td>MAX98357A amplifier</td><td>Drives the speaker</td></tr>
     <tr><td>8&nbsp;&ohm; 0.5&nbsp;W speaker from the organ kit</td><td>Rocky&rsquo;s voice</td></tr>
