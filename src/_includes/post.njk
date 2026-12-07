@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<article class="prose post">
+  <p class="crumb"><a href="{{ '/build-log/' | url }}">&larr; Build log</a></p>
+  <h1>{{ title }}</h1>
+  <p class="meta"><time datetime="{{ date | dateIso }}">{{ date | dateLong }}</time> &middot; Sesame build</p>
+  {{ content | safe }}
+  <hr>
+  <p class="note">Building the <a href="{{ '/sesame/' | url }}">Sesame</a> robot designed by Dorian Todd. Not affiliated with the author.</p>
+</article>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = (title + " | " + site.title) if title and page.url != "/" else site.title %}
+  {%- set pageDesc = description or site.description %}
+  {%- set pageImage = image or site.defaultImage %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  <meta name="author" content="{{ site.author }}">
+  <link rel="canonical" href="{{ page.url | absUrl }}">
+  <link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | url }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{{ 'article' if layout == 'post.njk' or ogType == 'article' else 'website' }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ page.url | absUrl }}">
+  <meta property="og:image" content="{{ pageImage | absUrl }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="{{ '/' | url }}">Vishnnu&rsquo;s robotics notes</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="{{ '/' | url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ '/desk-buddy/' | url }}"{% if page.url == '/desk-buddy/' %} aria-current="page"{% endif %}>Rocky</a></li>
+          <li><a href="{{ '/sesame/' | url }}"{% if page.url == '/sesame/' %} aria-current="page"{% endif %}>Sesame</a></li>
+          <li><a href="{{ '/build-log/' | url }}"{% if page.url == '/build-log/' or layout == 'post.njk' %} aria-current="page"{% endif %}>Build log</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 {{ site.author }}. My own photos and words.</p>
+      <p>The Sesame robot is an open-source design by <a href="https://www.doriantodd.com/">Dorian Todd</a> (<a href="https://github.com/dorianborian/sesame-robot">dorianborian/sesame-robot</a>, Apache-2.0). I&rsquo;m not affiliated with the author.</p>
+      <p><a href="{{ '/feed.xml' | url }}">RSS feed</a></p>
+    </div>
+  </footer>
+</body>
+</html>

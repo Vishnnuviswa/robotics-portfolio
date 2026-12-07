@@ -1,0 +1,56 @@
+---
+layout: page.njk
+title: "Sesame build"
+description: "I'm building Sesame, an open-source 3D-printed walking quadruped designed by Dorian Todd. Parts printed, servo wiring done, power still being sorted. It doesn't walk yet."
+image: /img/sesame-body-with-servos.jpg
+---
+<h1>Building Sesame</h1>
+<p><span class="badge">Mid-assembly &middot; doesn&rsquo;t walk yet</span></p>
+<p class="lede">Sesame is a tiny open-source walking robot: four legs, eight servos and an OLED screen for a face. I&rsquo;m building one, and I write a short post on every day I make progress.</p>
+
+<h2>What it is</h2>
+<p>Sesame was designed by <a href="https://www.doriantodd.com/">Dorian Todd</a>. The design files, build guides and firmware are free on GitHub: <a href="https://github.com/dorianborian/sesame-robot">github.com/dorianborian/sesame-robot</a> (Apache-2.0 licence). I&rsquo;m not affiliated with the author. I&rsquo;m only building it from his guides.</p>
+
+<h2>Where I am (as of 7 Dec 2026)</h2>
+<h3>Done</h3>
+<ul class="checklist">
+  <li class="done">All 11 body parts printed in black PLA on my Bambu Lab A1 and cleaned up (4 Dec).</li>
+  <li class="done">Motor-tester sketch uploaded to the ESP32-S3 Super Mini board (4 Dec).</li>
+  <li class="done">8&times;3 servo header built on perfboard, with 5&nbsp;V and ground rails (5 Dec).</li>
+  <li class="done">All eight signal wires soldered from the header to the board, and all eight MG90S servos plugged in (6 Dec).</li>
+  <li class="done">Battery wires soldered to the buck converter input (6 Dec).</li>
+</ul>
+<h3>Still to do</h3>
+<ul class="checklist">
+  <li>Beep-test every joint, fix a possible 5&nbsp;V to ground short on the header, tidy loose strands.</li>
+  <li>Sort out a proper 5&nbsp;V supply. My battery pack reads only about 4&nbsp;V.</li>
+  <li>Centre the servos, refit the legs, wire the OLED.</li>
+  <li>Edit the firmware for my board, then test the first steps and faces.</li>
+  <li>Close up the body.</li>
+</ul>
+
+<h2>What I&rsquo;m using</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Part</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>11 printed parts</td><td>PLA, printed on a Bambu Lab A1</td></tr>
+    <tr><td>8&times; MG90S servos</td><td>Metal-gear, 180&deg;. Two per leg</td></tr>
+    <tr><td>ESP32-S3 Super Mini</td><td>My vendor sent this instead of the S2 Mini the guide lists, so some pin numbers in the firmware need changing</td></tr>
+    <tr><td>0.96&Prime; OLED (SSD1306)</td><td>The face. On hand, not wired yet</td></tr>
+    <tr><td>Perfboard header block</td><td>Hand-built: eight 3-pin headers, one per servo</td></tr>
+    <tr><td>XL4015 buck converter</td><td>Steps the battery down to about 5&nbsp;V for the servos</td></tr>
+    <tr><td>2S 14500 battery pack</td><td>Ready-made 7.4&nbsp;V pack that fits inside the body</td></tr>
+  </tbody>
+</table></div>
+{% figure "sesame-body-with-servos.jpg", "A black 3D-printed Sesame body frame held in a hand, with servos mounted at the corners and servo wires hanging out", "The body frame with servos fitted (6 Dec)." %}
+
+<h2>Build log</h2>
+<ul class="post-list">
+{%- for post in collections.posts %}
+  <li>
+    <a class="title" href="{{ post.url | url }}">{{ post.data.title }}</a>
+    <p><time datetime="{{ post.date | dateIso }}">{{ post.date | dateLong }}</time> &middot; {{ post.data.description }}</p>
+  </li>
+{%- endfor %}
+</ul>
+<p><a href="{{ '/build-log/' | url }}">Open the full build log</a> &middot; <a href="{{ '/feed.xml' | url }}">RSS</a></p>

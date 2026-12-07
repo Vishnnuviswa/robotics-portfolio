@@ -1,0 +1,35 @@
+---
+layout: page.njk
+title: "Home"
+description: "Hi, I'm Vishnnu. A beginner building small robots after work. Rocky, a talking desk robot, and a daily build log for Sesame, a tiny 3D-printed walker."
+permalink: /
+---
+<h1>Hi, I&rsquo;m Vishnnu. I build small robots after work.</h1>
+<p class="lede">I&rsquo;m a beginner. I&rsquo;m learning soldering, electronics and 3D printing a bit at a time, in the evenings. This is where I write down what I built, what broke, and what I figured out.</p>
+<p>Two projects live here. Everything on this site is my own work and my own photos. If something doesn&rsquo;t work yet, I say so.</p>
+
+<div class="cards">
+  <article class="card">
+    <span class="badge">In progress &middot; core demo works</span>
+    <h2><a href="{{ '/desk-buddy/' | url }}">Rocky (Desk Buddy)</a></h2>
+    <p>A small talking desk robot with animated eyes. You touch it, it wakes up. You press a switch, talk, and it answers. The case and battery are still to do.</p>
+    <p class="more"><a href="{{ '/desk-buddy/' | url }}">Read the story &rarr;</a></p>
+  </article>
+  <article class="card">
+    <span class="badge">Mid-assembly &middot; doesn&rsquo;t walk yet</span>
+    <h2><a href="{{ '/sesame/' | url }}">Sesame</a></h2>
+    <p>A tiny 3D-printed walking robot with eight servos and an OLED face, designed by Dorian Todd. I&rsquo;m building one and writing a log as I go.</p>
+    <p class="more"><a href="{{ '/sesame/' | url }}">See the build &rarr;</a></p>
+  </article>
+</div>
+
+<h2>Latest from the build log</h2>
+<ul class="post-list">
+{%- for post in collections.posts %}{% if loop.index <= 3 %}
+  <li>
+    <a class="title" href="{{ post.url | url }}">{{ post.data.title }}</a>
+    <p><time datetime="{{ post.date | dateIso }}">{{ post.date | dateHuman }}</time> &middot; {{ post.data.description }}</p>
+  </li>
+{%- endif %}{% endfor %}
+</ul>
+<p><a href="{{ '/build-log/' | url }}">All posts &rarr;</a> &middot; <a href="{{ '/feed.xml' | url }}">RSS</a></p>

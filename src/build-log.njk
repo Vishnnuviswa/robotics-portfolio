@@ -1,0 +1,18 @@
+---
+layout: page.njk
+title: "Sesame build log"
+description: "Day-by-day notes from building a Sesame quadruped robot: printing, soldering, wiring and what went wrong. Newest first."
+permalink: /build-log/
+---
+<h1>Sesame build log</h1>
+<p class="lede">Short notes from days when I actually made progress on my <a href="{{ '/sesame/' | url }}">Sesame</a>. No progress, no post.</p>
+<ul class="post-list">
+{%- for post in collections.posts %}
+  <li>
+    <a class="title" href="{{ post.url | url }}">{{ post.data.title }}</a>
+    <p><time datetime="{{ post.date | dateIso }}">{{ post.date | dateLong }}</time></p>
+    <p>{{ post.data.description }}</p>
+  </li>
+{%- endfor %}
+</ul>
+<p><a href="{{ '/feed.xml' | url }}">Subscribe with RSS</a></p>
